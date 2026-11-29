@@ -1,0 +1,31 @@
+# Public-safe example. Set host-specific paths and secrets outside version control.
+services:
+  n8n:
+    image: n8nio/n8n:2
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5678:5678"
+    environment:
+      TZ: ${TZ:-Asia/Kolkata}
+      GENERIC_TIMEZONE: ${TZ:-Asia/Kolkata}
+      N8N_RESTRICT_FILE_ACCESS_TO: /workspace
+      N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY:?Set in local environment}
+    volumes:
+      - n8n_data:/home/node/.n8n
+      - ${COSMIC_WORKSPACE:?Set local workspace path}:/workspace
+    networks:
+      - cosmic-net
+  renderer:
+    build: ../services/renderer
+    restart: unless-stopped
+    expose:
+      - "8000"
+    volumes:
+      - ${COSMIC_WORKSPACE:?Set local workspace path}:/workspace
+    networks:
+      - cosmic-net
+networks:
+  cosmic-net:
+    driver: bridge
+volumes:
+  n8n_data:
