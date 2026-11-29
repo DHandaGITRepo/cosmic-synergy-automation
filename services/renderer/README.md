@@ -1,12 +1,22 @@
-# Renderer Service
+# Cosmic Synergy Renderer
 
-FastAPI/FFmpeg service used by the local release pipeline.
+FastAPI + FFmpeg service used by the master release workflow.
 
-Expected internal endpoints in the deployed implementation:
-- `GET /health`
-- `POST /assemble-release`
-- `POST /render-release`
+## Source
 
-The renderer processes files under the mounted workspace. Keep it on a private Docker network and do not expose it to the public internet without authentication and request validation.
+The implementation is stored as `app.py.gz` in this repository. Decompress it to `app.py` before building the Docker image.
 
-The executable `app.py` implementation should be copied from the maintained local renderer source after a final code/security review. The original local implementation is not embedded in this public-safe baseline because it has not yet been independently re-materialized and scanned in this session.
+## Endpoints
+
+- `GET /health` — health and version.
+- `POST /assemble-release` — validates six expected section WAVs, crossfades them, and writes a 44.1 kHz, 24-bit PCM master WAV.
+- `POST /render-release` — renders a 1920×1080, 30 fps H.264/AAC MP4 visualizer.
+- `POST /render` — legacy NEON_HORIZON render path retained for backward compatibility.
+
+## Runtime contract
+
+The container expects the workspace mounted at `/workspace` and release folders under `/workspace/COSMIC_SYNERGY/RELEASE_CODE`. The current section filenames are defined in `app.py`.
+
+## Security
+
+The service has no built-in authentication. Keep it on a private Docker network; do not publish its port to the public internet. Restrict workspace mounts and validate requests before broader exposure.
