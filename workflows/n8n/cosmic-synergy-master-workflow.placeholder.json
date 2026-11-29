@@ -1,0 +1,9 @@
+{
+  "name": "COSMIC SYNERGY — Master Release Workflow (Sanitized Blueprint)",
+  "active": false,
+  "nodes": [],
+  "connections": {},
+  "meta": {
+    "note": "Documentation placeholder only. Import the validated and locally configured workflow export from your n8n instance; do not treat this file as executable."
+  }
+}
