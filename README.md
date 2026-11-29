@@ -4,34 +4,41 @@
 
 A research-led, human-approved production system for original long-form trance releases. It combines market intelligence, composition planning, AI-assisted audio generation, audio assembly, visual rendering, private YouTube upload, processing verification, and an explicit publication approval gate.
 
-> This repository contains public-safe design material and implementation examples. Never commit API keys, OAuth tokens, n8n credential exports, personal addresses, private account identifiers, generated release media, or copyrighted source material.
+> Public-safe project documentation and sanitized implementation sources. Never commit API keys, OAuth tokens, n8n credential exports, personal addresses, private identifiers, generated media, or copyrighted third-party material.
 
-## Objectives
+## Architecture and design
 
-- Produce distinctive long-form progressive and uplifting trance experiences.
-- Use public market signals to understand broad demand without copying protected works.
-- Automate research, composition planning, audio assembly, rendering, metadata preparation, upload, and post-upload checks.
-- Preserve one deliberate human intervention: approve or reject publication after private upload processing succeeds.
-- Reuse validated assets to control operating cost.
+- [System architecture](docs/ARCHITECTURE.md)
+- [Design principles](docs/DESIGN_PRINCIPLES.md)
+- [End-to-end release workflow](docs/END_TO_END_WORKFLOW.md)
+- [Content strategy](docs/CONTENT_STRATEGY.md)
+- [Security model](docs/SECURITY.md)
+- [Operations runbook](docs/OPERATIONS_RUNBOOK.md)
 
-## Architecture
+## Implementation artifacts
 
-See [Architecture](docs/ARCHITECTURE.md), [Design Principles](docs/DESIGN_PRINCIPLES.md), and [End-to-End Workflow](docs/END_TO_END_WORKFLOW.md).
+The implementation sources are held in compressed files to keep repository content safe and compact. See [artifact recovery and n8n import](workflows/n8n/ARTIFACTS.md).
 
-## Repository layout
+Included:
+- Sanitized 39-node master release workflow.
+- CS-01 long-form market-intelligence component reference.
+- CS-03 research-led composition engine reference.
+- Actual FastAPI/FFmpeg renderer source.
+- Renderer Dockerfile and local Docker Compose example.
+- Non-secret example configuration.
 
-- `docs/`: architecture, principles, strategy, security, runbooks.
-- `workflows/n8n/`: sanitized n8n workflow exports.
-- `services/renderer/`: FastAPI/FFmpeg renderer source.
-- `infrastructure/`: local Docker topology and deployment examples.
-- `config/`: non-secret example configuration only.
+Credential objects, credential IDs, private webhook IDs, personal email address, and channel identifier are intentionally removed from the workflow export. Reconnect credentials inside your own n8n instance and set local values before activation.
 
-## Current implementation
+## Core flow
 
-The local system has used n8n, Docker Desktop/WSL2, a FastAPI/FFmpeg renderer, an audio-generation API, Google OAuth for YouTube Data API, and Gmail approval. A 30-minute release pipeline has been exercised locally. Workflow exports must be validated against the installed n8n version and credentials after import.
+Manual start → research → ranked opportunities → original composition plan → reuse or generate audio → assemble WAV → render MP4 → validate → private YouTube upload → processing verification → human approve/reject → publish or keep private.
 
-The canonical workflow should run manually and remain inactive until tested. It uploads privately, verifies processing, and waits for explicit approval before publication.
+The workflow defaults to reusing validated audio and remains inactive until manually tested. Public upload is never automatic without approval.
 
 ## Rights and quality
 
-Use original compositions and visuals, retain proof of generation and licenses, and review similarity and rights risks. Do not reproduce competitor melodies, arrangements, recordings, artwork, names, or branding. AI generation does not itself establish ownership or clearance.
+Use original compositions and visuals, retain generation and license evidence, and review rights risks. Do not imitate named artists or copy third-party melodies, arrangements, recordings, artwork, names, or branding. AI generation alone does not establish ownership or clearance.
+
+## Repository policy
+
+No secrets, n8n credential exports, generated WAV/MP4s, private research payloads, local environment files, or licensed source media. The renderer is unauthenticated by default and must remain on a private Docker network.
